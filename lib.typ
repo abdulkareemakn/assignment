@@ -20,7 +20,7 @@
 
   set page(
     paper: "a4",
-    margin: (top: 2.5cm, bottom: 2.5cm, left: 1.5cm, right: 1.5cm),
+    margin: (top: 2cm, bottom: 2cm, left: 2.5cm, right: 2.5cm),
     numbering: none,
   )
 
