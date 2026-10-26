@@ -32,6 +32,17 @@ Body text is Redaction at 11pt. Code uses Paper Mono at 92% of the body size, wh
 
 Inline code sits in a subtle box, and block code gets a full-width band in the same light grey.
 
+Fenced blocks with a language tag are syntax highlighted. Only token colours are applied — Typst ignores a theme's background and foreground, so the block keeps the template's grey fill. Override it with the `code_theme` parameter:
+
+```typ
+#show: report.with(
+  // ...the usual fields...
+  code_theme: none, // or "themes/my-theme.tmTheme"
+)
+```
+
+The bundled theme lives in `themes/monokai.tmTheme`.
+
 Page margins are 2cm top and bottom, 2.5cm left and right. That gives a 16cm measure, roughly 94 characters per line at 11pt.
 
 When `show_page_numbers` is enabled, the title page remains unnumbered and the following page begins at 1.

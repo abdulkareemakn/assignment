@@ -14,6 +14,9 @@
   date: datetime.today().display("[month repr:long] [day], [year]"),
   show_toc: false,
   show_page_numbers: false,
+  // Path to a `.tmTheme` file, or `none` to disable highlighting. Paths resolve
+  // relative to this file, so the bundled theme is found inside the package.
+  code_theme: "themes/monokai.tmTheme",
   // Configurable heading numbering is deferred; see TODO.md.
   // heading_numbering: "1.1.",
   body,
@@ -45,6 +48,10 @@
   show raw: set text(stylistic-set: none)
   // Slashed zero and single-story `a` (cv01).
   show raw: set text(slashed-zero: true, features: (cv01: 1))
+
+  // Token colours only: Typst ignores the theme's background and foreground, so
+  // the fill below still owns the block background. Highlights need a `lang` tag.
+  set raw(theme: code_theme)
 
   // Inline code: a subtle fill that hugs the text without changing line height.
   show raw.where(block: false): box.with(

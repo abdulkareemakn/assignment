@@ -11,7 +11,7 @@ echo "Target directory: ${TARGET_DIR}"
 
 mkdir -p "${TARGET_DIR}"
 
-cp -r typst.toml lib.typ assets template "${TARGET_DIR}"
+cp -r typst.toml lib.typ assets template themes "${TARGET_DIR}"
 
 echo "Installation complete!"
 echo "You can now use #import \"@local/${PACKAGE_NAME}:${PACKAGE_VERSION}\": report in any Typst file."
