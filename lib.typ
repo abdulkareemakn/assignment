@@ -1,3 +1,5 @@
+#let code_fill = luma(242) // #F2F2F2
+
 #let report(
   course_code: "",
   course_name: "",
@@ -40,6 +42,23 @@
   show raw: set text(stylistic-set: none)
   // Slashed zero and single-story `a` (cv01).
   show raw: set text(slashed-zero: true, features: (cv01: 1))
+
+  // Inline code: a subtle fill that hugs the text without changing line height.
+  show raw.where(block: false): box.with(
+    fill: code_fill,
+    inset: (x: 0.3em, y: 0pt),
+    outset: (y: 0.28em),
+    radius: 2pt,
+  )
+
+  // Block code: a full-width band flush with the page margins. The 8pt inset
+  // pads the code inside the band on all sides.
+  show raw.where(block: true): set block(
+    fill: code_fill,
+    width: 100%,
+    inset: 8pt,
+    radius: 2pt,
+  )
 
   show math.equation: set text(font: "Libertinus Math", size: 16pt)
 
