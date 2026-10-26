@@ -14,6 +14,8 @@
   show_page_numbers: false,
   body,
 ) = {
+  let body_size = 11pt
+
   set page(
     paper: "a4",
     margin: (top: 2.5cm, bottom: 2.5cm, left: 1.5cm, right: 1.5cm),
@@ -22,16 +24,22 @@
 
   set text(
     font: "Redaction",
-    size: 11pt,
+    size: body_size,
   )
 
   set heading(numbering: "1.1.")
   show heading: set block(below: 1.2em, above: 1.2em)
   show heading: set text(font: "Redaction")
 
-  show raw: set text(font: "IBM Plex Mono")
-  show raw.where(block: false): set text(size: 11pt)
-  show raw.where(block: true): set text(size: 10pt)
+  // Code. Paper Mono's x-height is 0.509em against Redaction's 0.470em, so
+  // 0.92x the body size gives code the same optical size as the text around it.
+  // Inline and block code share one size; Typst's 0.8em default is too small.
+  show raw: set text(font: "Paper Mono", size: body_size * 0.92)
+  // Paper Mono's coding ligatures live in SS01 and are off by default. Disable
+  // all stylistic sets so code stays literal even if one is enabled globally.
+  show raw: set text(stylistic-set: none)
+  // Slashed zero and single-story `a` (cv01).
+  show raw: set text(slashed-zero: true, features: (cv01: 1))
 
   show math.equation: set text(font: "Libertinus Math", size: 16pt)
 
