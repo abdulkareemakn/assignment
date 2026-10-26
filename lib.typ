@@ -14,6 +14,8 @@
   date: datetime.today().display("[month repr:long] [day], [year]"),
   show_toc: false,
   show_page_numbers: false,
+  // Configurable heading numbering is deferred; see TODO.md.
+  // heading_numbering: "1.1.",
   body,
 ) = {
   let body_size = 11pt
@@ -29,6 +31,7 @@
     size: body_size,
   )
 
+  // set heading(numbering: heading_numbering)
   set heading(numbering: "1.1.")
   show heading: set block(below: 1.2em, above: 1.2em)
   show heading: set text(font: "Redaction")
@@ -162,3 +165,27 @@
 
   body
 }
+
+// TODO: revisit the answer block; the formatting is not settled. See TODO.md.
+/*
+// A highlighted block for a final answer or result, e.g. #answer[$x = 5$].
+// Inline content stays on the label line; display math moves below it.
+// Set `label: none` for a plain highlighted value.
+#let answer(
+  body,
+  label: "Answer",
+  fill: code_fill,
+  accent: luma(110),
+) = block(
+  width: 100%,
+  inset: (x: 10pt, y: 6pt),
+  radius: 2pt,
+  fill: fill,
+  stroke: (left: 2.5pt + accent),
+  [
+    #if label != none {
+      text(size: 0.82em, weight: "bold", fill: accent)[#label] + h(0.75em)
+    }#body
+  ],
+)
+*/

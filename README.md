@@ -10,10 +10,10 @@ From this repository, install the package locally:
 ./install.sh
 ```
 
-This installs `@local/assignment:0.3.0`. Create a new assignment project with Typst:
+This installs `@local/assignment:0.4.0`. Create a new assignment project with Typst:
 
 ```sh
-typst init @local/assignment:0.3.0 my-assignment
+typst init @local/assignment:0.4.0 my-assignment
 ```
 
 Edit `my-assignment/main.typ`, then compile it:
@@ -25,5 +25,13 @@ typst compile my-assignment/main.typ
 ## Customize
 
 Set the `report.with` values in `main.typ`. `authors` accepts either one record or multiple records for a group submission.
+
+## Typography
+
+Body text is Redaction at 11pt. Code uses Paper Mono at 92% of the body size, which matches Redaction's x-height (0.509em against 0.470em). Coding ligatures are disabled so code stays literal, and the slashed zero and single-story `a` variants are enabled.
+
+Inline code sits in a subtle box, and block code gets a full-width band in the same light grey.
+
+Page margins are 2cm top and bottom, 2.5cm left and right. That gives a 16cm measure, roughly 94 characters per line at 11pt.
 
 When `show_page_numbers` is enabled, the title page remains unnumbered and the following page begins at 1.
