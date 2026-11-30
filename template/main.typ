@@ -1,4 +1,4 @@
-#import "@local/assignment:0.5.0": report
+#import "@local/assignment:0.6.0": report
 
 #show: report.with(
   course_code: "",
