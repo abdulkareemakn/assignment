@@ -64,4 +64,4 @@ The bundled theme lives in `themes/monokai.tmTheme`.
 
 Page margins are 2cm top and bottom, 2.5cm left and right. That gives a 16cm measure, roughly 94 characters per line at 11pt.
 
-When `show_page_numbers` is enabled, the title page remains unnumbered and the following page begins at 1.
+When `show_page_numbers` is enabled, the title page remains unnumbered. With `show_toc` on, the contents page is numbered `i` and the body restarts at 1; without it, the body starts at 1 directly. Contents entries match the footers on the pages they point to. A bibliography at the end of the body simply continues the body's numbering.

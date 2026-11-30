@@ -161,16 +161,21 @@
 
   pagebreak()
 
-  set page(numbering: if show_page_numbers { "1" } else { none })
-  counter(page).update(1)
-
+  // Page numbers: the cover is unnumbered, the contents page uses roman
+  // numerals, and the body restarts at 1. The outline reads each target page's
+  // numbering, so its entries match the footers without extra work.
   if show_toc {
+    set page(numbering: if show_page_numbers { "i" } else { none })
+    counter(page).update(1)
     outline(
       title: "Contents",
       indent: auto,
     )
     pagebreak()
   }
+
+  set page(numbering: if show_page_numbers { "1" } else { none })
+  counter(page).update(1)
 
   body
 }
