@@ -14,11 +14,14 @@
   date: datetime.today().display("[month repr:long] [day], [year]"),
   show_toc: false,
   show_page_numbers: false,
+  // Heading numbering pattern or function; `none` turns numbering off. A
+  // pattern repeats its last segment past its own depth, so `"1.1."` numbers a
+  // third-level heading `1.1.1.`. A scheme that changes style per level, such
+  // as `1.a.i)`, needs a function: (..nums) => numbering("1.a.i)", ..nums)
+  heading_numbering: "1.1.",
   // Path to a `.tmTheme` file, or `none` to disable highlighting. Paths resolve
   // relative to this file, so the bundled theme is found inside the package.
   code_theme: "themes/monokai.tmTheme",
-  // Configurable heading numbering is deferred; see TODO.md.
-  // heading_numbering: "1.1.",
   body,
 ) = {
   let body_size = 11pt
@@ -34,8 +37,7 @@
     size: body_size,
   )
 
-  // set heading(numbering: heading_numbering)
-  set heading(numbering: "1.1.")
+  set heading(numbering: heading_numbering)
   show heading: set block(below: 1.2em, above: 1.2em)
   show heading: set text(font: "Redaction")
 

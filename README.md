@@ -26,6 +26,25 @@ typst compile my-assignment/main.typ
 
 Set the `report.with` values in `main.typ`. `authors` accepts either one record or multiple records for a group submission.
 
+## Headings
+
+Headings are numbered `1.1.` by default. Change the pattern, or turn numbering off, with `heading_numbering`:
+
+```typ
+#show: report.with(
+  // ...the usual fields...
+  heading_numbering: "1.a)", // or `none`
+)
+```
+
+Typst repeats a pattern's last segment beyond its depth, so `"1.1."` numbers a third-level heading `1.1.1.`. A scheme that changes style per level, such as `1.a.i)`, needs a numbering function instead:
+
+```typ
+heading_numbering: (..nums) => numbering("1.a.i)", ..nums),
+```
+
+The table of contents follows whichever numbering is in use.
+
 ## Typography
 
 Body text is Redaction at 11pt. Code uses Paper Mono at 92% of the body size, which matches Redaction's x-height (0.509em against 0.470em). Coding ligatures are disabled so code stays literal, and the slashed zero and single-story `a` variants are enabled.
