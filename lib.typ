@@ -180,26 +180,49 @@
   body
 }
 
-// TODO: revisit the answer block; the formatting is not settled. See TODO.md.
-/*
-// A highlighted block for a final answer or result, e.g. #answer[$x = 5$].
-// Inline content stays on the label line; display math moves below it.
-// Set `label: none` for a plain highlighted value.
+// A marked-off block for a final answer or result, e.g. #answer[$ x = 5 $].
+// A short accent rule and a small label set the result apart without boxing it
+// in. Inline content shares the label line; display math moves below the label,
+// because it cannot sit on the same line and its own block spacing would
+// otherwise open a gap that varies with the equation.
+// Set `label: none` for a plain value.
 #let answer(
   body,
   label: "Answer",
-  fill: code_fill,
   accent: luma(110),
-) = block(
-  width: 100%,
-  inset: (x: 10pt, y: 6pt),
-  radius: 2pt,
-  fill: fill,
-  stroke: (left: 2.5pt + accent),
-  [
-    #if label != none {
-      text(size: 0.82em, weight: "bold", fill: accent)[#label] + h(0.75em)
-    }#body
-  ],
-)
-*/
+) = {
+  let is-display-math(item) = (
+    type(item) == content and item.func() == math.equation and item.block
+  )
+  // A markup block holding several elements arrives as a sequence, so look
+  // through its children rather than only at the body itself.
+  let items = if body.has("children") { body.children } else { (body,) }
+  let display-math = items.any(is-display-math)
+
+  // A display equation brings its own above/below spacing. Drop it so the gap
+  // under the label stays the same whether the body is math or text.
+  show math.equation.where(block: true): set block(above: 0pt, below: 0pt)
+
+  block(
+    width: 100%,
+    inset: (left: 8pt, y: 2pt),
+    stroke: (left: 2pt + accent),
+    {
+      if label != none {
+        text(size: 0.82em, weight: "bold", fill: accent)[#label]
+      }
+
+      if display-math {
+        if label != none {
+          v(0.5em, weak: true)
+        }
+        body
+      } else {
+        if label != none {
+          h(0.75em)
+        }
+        body
+      }
+    },
+  )
+}

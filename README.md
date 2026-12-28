@@ -45,6 +45,23 @@ heading_numbering: (..nums) => numbering("1.a.i)", ..nums),
 
 The table of contents follows whichever numbering is in use.
 
+## Answer blocks
+
+`answer()` sets a result apart with a short accent rule and a small label:
+
+```typ
+#import "@local/assignment:0.7.0": report, answer
+
+#answer[$ x = 5 $]
+```
+
+Inline content shares the label line; display math moves below it, where it keeps one controlled gap instead of inheriting its own block spacing. The label text and the left rule share the `accent` colour:
+
+```typ
+#answer([The series diverges.], label: [Result], accent: rgb("#8a5a2b"))
+#answer([$ e^(i pi) + 1 = 0 $], label: none)
+```
+
 ## Typography
 
 Body text is Redaction at 11pt. Code uses Paper Mono at 92% of the body size, which matches Redaction's x-height (0.509em against 0.470em). Coding ligatures are disabled so code stays literal, and the slashed zero and single-story `a` variants are enabled.
